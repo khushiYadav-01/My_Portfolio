@@ -1,10 +1,10 @@
 import { useReveal } from "../useReveal";
 
 const POINTS = [
-  { x: 40, y: 50, year: "2019", label: "wrote my first for-loop" },
-  { x: 280, y: 128, year: "2021", label: "first ML model, mostly wrong" },
-  { x: 450, y: 180, year: "2022", label: "internship, first real dataset" },
-  { x: 650, y: 210, year: "2023", label: "shipped a model to production" },
+  { x: 40, y: 50, year: "2024", label: "wrote my first for-loop" },
+  { x: 280, y: 128, year: "2025", label: "first ML model, mostly wrong" },
+  { x: 450, y: 180, year: "2026", label: "internship, first real dataset" },
+  { x: 650, y: 210, year: "2026", label: "shipped a model to production" },
   { x: 960, y: 238, year: "Now", label: "building AI people rely on" }
 ];
 
@@ -28,14 +28,14 @@ export default function About() {
       <div className="glass curve-card reveal">
         <div className="curve-top">
           <span className="legend"><i /> training_loss · career.log</span>
-          <span>epoch 2019 → now</span>
+          <span>epoch 2024 → now</span>
         </div>
         <div className="curve-wrap">
           <svg
             viewBox="0 0 1000 270"
             preserveAspectRatio="xMidYMid meet"
             role="img"
-            aria-label="Career timeline shown as a falling loss curve from 2019 to now"
+            aria-label="Career timeline shown as a falling loss curve from 2024 to now"
           >
             <defs>
               <linearGradient id="lossGrad" x1="0" x2="1" y1="0" y2="0">
@@ -56,7 +56,7 @@ export default function About() {
             {POINTS.map((p, i) => {
               const last = i === POINTS.length - 1;
               return (
-                <g key={p.year} className="curve-pt" style={{ transitionDelay: `${0.4 + i * 0.35}s` }}>
+                <g key={i} className="curve-pt" style={{ transitionDelay: `${0.4 + i * 0.35}s` }}>
                   <circle className="halo" cx={p.x} cy={p.y} r="12" />
                   <circle className="core" cx={p.x} cy={p.y} r="5" />
                   <text x={p.x} y={p.y - 34} className="curve-year" textAnchor={last ? "end" : "start"}>{p.year}</text>
