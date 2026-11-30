@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useReveal } from "../useReveal";
+import { spot } from "../spot";
+import { ArrowRight } from "../icons";
 
 const FILTERS = [
   { key: "all", label: "All" },
@@ -8,7 +10,14 @@ const FILTERS = [
   { key: "data", label: "Data / MLOps" }
 ];
 
-const ACCENTS = { nlp: "var(--amber)", cv: "var(--teal)", data: "var(--amber)" };
+const ACCENTS = { nlp: "#f5a524", cv: "#2dd4bf", data: "#b06cff" };
+
+// Bold any metric in a description (41%, 1,200+, five, …) so results stand out.
+function highlight(text) {
+  return text
+    .split(/(\d[\d,.]*\s?%|\d[\d,.]*\+|\bfive\b|\btwo\b)/gi)
+    .map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part));
+}
 
 export default function Projects() {
   const ref = useReveal();
@@ -34,52 +43,60 @@ export default function Projects() {
 
   return (
     <section id="projects" ref={ref}>
-      <div className="eyebrow reveal">Selected projects</div>
-      <h2
-        className="reveal"
-        style={{ fontSize: "clamp(2rem,4vw,2.7rem)", maxWidth: "18ch", marginBottom: "6px" }}
-      >
-        Problems I got paid — or curious enough — to obsess over.
-      </h2>
-
-      <div className="filter-row reveal">
-        {FILTERS.map((f) => (
-          <button
-            key={f.key}
-            className={`filter ${activeFilter === f.key ? "active" : ""}`}
-            onClick={() => setActiveFilter(f.key)}
-          >
-            {f.label}
-          </button>
-        ))}
+      <div className="section-head">
+        <div className="reveal">
+          <div className="eyebrow">Selected work</div>
+          <h2 className="section-title">
+            Problems I got paid — or curious enough — to <span className="serif grad-text">obsess</span> over.
+          </h2>
+        </div>
+        <div className="filter-row reveal" style={{ "--d": "0.1s" }} role="tablist">
+          {FILTERS.map((f) => (
+            <button
+              key={f.key}
+              role="tab"
+              aria-selected={activeFilter === f.key}
+              className={`filter ${activeFilter === f.key ? "active" : ""}`}
+              onClick={() => setActiveFilter(f.key)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {status === "loading" && <p className="proj-empty">Loading projects…</p>}
+      {status === "loading" && (
+        <div className="project-grid">
+          {[0, 1, 2].map((i) => <div key={i} className="glass skeleton" />)}
+        </div>
+      )}
       {status === "error" && (
-        <p className="proj-error">
-          Couldn't reach the API. Make sure the backend is running on port 4000.
-        </p>
+        <p className="proj-error">Couldn't reach the API. Make sure the backend is running on port 4000.</p>
       )}
 
       {status === "ready" && (
-        <div className="project-grid reveal">
-          {visible.map((p) => (
+        <div className="project-grid" key={activeFilter}>
+          {visible.map((p, i) => (
             <article
               key={p.id}
-              className="proj-card"
-              style={{ "--accent": ACCENTS[p.category] || "var(--amber)" }}
+              className="glass spot proj-card"
+              style={{ "--accent": ACCENTS[p.category] || "#f5a524", "--d": `${i * 0.07}s` }}
+              onMouseMove={spot}
             >
-              <span className="proj-tag">{p.categoryLabel || p.category}</span>
-              <h3>{p.title}</h3>
-              <p>{p.description}</p>
-              <div className="proj-stack">
-                {(p.stack || []).map((s) => (
-                  <span key={s}>{s}</span>
-                ))}
+              <div className="proj-head">
+                <span className="proj-tag">{p.categoryLabel || p.category}</span>
+                <span className="proj-num">{String(i + 1).padStart(2, "0")}</span>
               </div>
-              <a href={p.link || "#"} className="proj-link">
-                View project →
-              </a>
+              <h3>{p.title}</h3>
+              <p>{highlight(p.description)}</p>
+              <div className="proj-foot">
+                <div className="proj-stack">
+                  {(p.stack || []).map((s) => <span key={s}>{s}</span>)}
+                </div>
+                <a href={p.link || "#"} className="proj-link" aria-label={`View ${p.title}`}>
+                  <ArrowRight />
+                </a>
+              </div>
             </article>
           ))}
           {visible.length === 0 && <p className="proj-empty">No projects in this category yet.</p>}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useReveal } from "../useReveal";
+import { ArrowRight, Mail, LinkedIn, GitHub } from "../icons";
 
 export default function Contact() {
   const ref = useReveal();
@@ -27,54 +28,52 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={ref}>
-      <div className="eyebrow reveal">Get in touch</div>
-      <h2 className="contact-head reveal">Working on something with AI in it? Let's talk.</h2>
+      <div className="glass contact-panel reveal">
+        <div>
+          <div className="eyebrow">Get in touch</div>
+          <h2 className="contact-head">
+            Building something with <span className="serif grad-text">AI</span> in it? Let's talk.
+          </h2>
+          <p className="contact-sub">
+            Whether it's a role, a collaboration or just an interesting problem — my inbox is open.
+            I usually reply within a day.
+          </p>
+          <a href="mailto:heyitskhushi.yadav@gmail.com" className="email-link">
+            <Mail /> heyitskhushi.yadav@gmail.com
+          </a>
+          <div className="social-row">
+            <a href="https://www.linkedin.com/in/khushi-yadav-891481327/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedIn /></a>
+            <a href="https://github.com/khushiYadav-01" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHub /></a>
+            <a href="mailto:heyitskhushi.yadav@gmail.com" aria-label="Email"><Mail /></a>
+          </div>
+        </div>
 
-      <form className="contact-form reveal" onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="name"
-          placeholder="Your name"
-          value={form.name}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Your email"
-          value={form.email}
-          onChange={handleChange}
-          required
-        />
-        <textarea
-          name="message"
-          placeholder="What are you building?"
-          value={form.message}
-          onChange={handleChange}
-          required
-        ></textarea>
-        <button type="submit" className="btn primary" disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Send message"}
-        </button>
-        {status === "sent" && <span className="form-status">Message sent — I'll get back to you soon.</span>}
-        {status === "error" && (
-          <span className="form-status err">Something went wrong. Try the email link below instead.</span>
-        )}
-      </form>
-
-      <a href="mailto:khushi.yadav@email.com" className="email-link reveal">
-        khushi.yadav@email.com
-      </a>
-      <div className="social-row reveal">
-        <a href="#">LinkedIn ↗</a>
-        <a href="#">GitHub ↗</a>
-        <a href="#">Twitter / X ↗</a>
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <div className="field">
+            <input id="f-name" type="text" name="name" placeholder=" " value={form.name} onChange={handleChange} required />
+            <label htmlFor="f-name">Your name</label>
+          </div>
+          <div className="field">
+            <input id="f-email" type="email" name="email" placeholder=" " value={form.email} onChange={handleChange} required />
+            <label htmlFor="f-email">Your email</label>
+          </div>
+          <div className="field">
+            <textarea id="f-msg" name="message" placeholder=" " value={form.message} onChange={handleChange} required></textarea>
+            <label htmlFor="f-msg">What are you building?</label>
+          </div>
+          <div className="form-foot">
+            <button type="submit" className="btn primary" disabled={status === "sending"}>
+              {status === "sending" ? "Sending…" : "Send message"} <ArrowRight />
+            </button>
+            {status === "sent" && <span className="form-status">✓ Message sent — I'll get back to you soon.</span>}
+            {status === "error" && <span className="form-status err">Something went wrong. Try the email link instead.</span>}
+          </div>
+        </form>
       </div>
 
       <footer>
-        <span>© 2026 Khushi Yadav</span>
-        <span>Every version of this page is a checkpoint, not a final model.</span>
+        <span>© 2026 Khushi Yadav · Designed &amp; built with care.</span>
+        <a href="#home">Back to top ↑</a>
       </footer>
     </section>
   );

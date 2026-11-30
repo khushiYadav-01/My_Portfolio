@@ -1,29 +1,23 @@
-const SKILLS = [
-  { label: "PYTHON", accent: true },
-  { label: "PYTORCH" },
-  { label: "TRANSFORMERS" },
-  { label: "LLM FINE-TUNING", accent: true },
-  { label: "RAG SYSTEMS" },
-  { label: "SQL" },
-  { label: "MLOPS", accent: true },
-  { label: "DOCKER" },
-  { label: "AWS" },
-  { label: "FASTAPI", accent: true },
-  { label: "LANGCHAIN" }
-];
+const ROW1 = ["Python", "PyTorch", "Transformers", "LLM Fine-tuning", "RAG Systems", "LangChain"];
+const ROW2 = ["MLOps", "Docker", "AWS", "FastAPI", "SQL", "Computer Vision"];
+const ACCENT = new Set(["LLM Fine-tuning", "MLOps", "Computer Vision", "Python"]);
+
+function Row({ items, reverse }) {
+  const loop = [...items, ...items, ...items, ...items]; // long enough for a seamless loop
+  return (
+    <div className={`marquee-row ${reverse ? "rev" : ""}`}>
+      {loop.map((s, i) => (
+        <span key={i} className={ACCENT.has(s) ? "acc" : ""}>{s}</span>
+      ))}
+    </div>
+  );
+}
 
 export default function Marquee() {
-  const items = [...SKILLS, ...SKILLS]; // duplicated for seamless loop
-
   return (
-    <div className="marquee">
-      <div className="marquee-track">
-        {items.map((s, i) => (
-          <span key={i} className={s.accent ? "acc" : ""}>
-            {s.label}
-          </span>
-        ))}
-      </div>
+    <div className="marquee" aria-label="Skills">
+      <Row items={ROW1} />
+      <Row items={ROW2} reverse />
     </div>
   );
 }
