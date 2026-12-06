@@ -11,14 +11,6 @@ const CHIPS = [
   { label: "OCR", a: "198deg", c: "var(--amber)" }
 ];
 
-// Numbers come straight from the projects' READMEs.
-const STATS = [
-  { num: "86 min", label: "lecture analysed end to end by Gemini" },
-  { num: "134", label: "verified evidence items from one lecture" },
-  { num: "3", label: "anomaly checks on every invoice" },
-  { num: "5", label: "print formats from one Word file" }
-];
-
 export default function Hero() {
   const [i, setI] = useState(0);
 
@@ -85,15 +77,6 @@ export default function Hero() {
             ))}
           </div>
         </div>
-      </div>
-
-      <div className="stats load" style={{ "--d": "0.7s" }}>
-        {STATS.map((s) => (
-          <div className="stat" key={s.label}>
-            <div className="stat-num grad-text">{s.num}</div>
-            <div className="stat-label">{s.label}</div>
-          </div>
-        ))}
       </div>
 
       <div className="scroll-hint" aria-hidden="true" />
