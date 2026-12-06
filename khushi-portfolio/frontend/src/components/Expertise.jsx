@@ -7,33 +7,33 @@ const AREAS = [
     size: "b-lg",
     icon: Spark,
     c: "var(--amber)",
-    title: "LLMs & Retrieval-Augmented Generation",
-    text: "Fine-tuning language models and building RAG assistants that answer from your own documents — grounded, evaluated and fast enough for daily use.",
-    tools: ["Transformers", "LangChain", "pgvector", "FAISS", "OpenAI API"]
+    title: "LLM & Multimodal AI",
+    text: "Pipelines where Gemini reads transcripts and video frames together, with answers grounded in cited evidence so every claim can be traced back to a real moment.",
+    tools: ["Gemini · Vertex AI", "Deepgram", "Prompt design", "FFmpeg", "Caching"]
   },
   {
     size: "b-sm",
     icon: Eye,
     c: "var(--coral)",
-    title: "Computer Vision",
-    text: "Lightweight vision models that run in real time on live camera feeds.",
-    tools: ["PyTorch", "OpenCV", "ONNX"]
+    title: "Document AI & OCR",
+    text: "Turning invoices, PDFs and Word files into clean, structured data.",
+    tools: ["Tesseract", "pdf2image", "Pillow"]
   },
   {
     size: "b-md",
     icon: Layers,
     c: "var(--violet)",
-    title: "MLOps & Deployment",
-    text: "Packaging models as APIs, shipping them in containers, and monitoring drift so silent failures get caught early.",
-    tools: ["FastAPI", "Docker", "AWS", "Grafana"]
+    title: "Full-stack AI Products",
+    text: "FastAPI backends, React dashboards and Docker setups, so a model ships as something people can actually click on.",
+    tools: ["FastAPI", "React", "Docker", "SQLAlchemy"]
   },
   {
     size: "b-md",
     icon: Database,
     c: "var(--teal)",
-    title: "Data & Forecasting Pipelines",
-    text: "Turning spreadsheets and raw tables into scheduled, reliable pipelines that feed real business decisions.",
-    tools: ["SQL", "Airflow", "scikit-learn", "Python"]
+    title: "Data & Anomaly Detection",
+    text: "Spotting duplicates, statistical outliers and policy breaks before they turn into real money lost.",
+    tools: ["Pandas", "SQL", "SQLite", "Python"]
   }
 ];
 

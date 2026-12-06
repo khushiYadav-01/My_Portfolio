@@ -2,55 +2,70 @@
   {
     "id": 1,
     "category": "nlp",
-    "categoryLabel": "NLP",
-    "title": "Support-ticket triage model",
-    "description": "Fine-tuned a classifier to route incoming tickets to the right team before a human opens them. Cut average response time by 41%.",
-    "stack": ["PyTorch", "BERT", "FastAPI"],
-    "link": "#"
+    "categoryLabel": "Multimodal AI · EdTech",
+    "status": "Validated on live lectures",
+    "title": "Faculty Excellence Studio",
+    "tagline": "What do the best teachers actually do differently, and can we teach it?",
+    "description": "Recorded lectures in, coaching out. It transcribes Hindi-English lectures, has Gemini read the transcript alongside sampled board frames, learns the habits of top faculty, and writes a personal improvement plan for every other teacher.",
+    "highlights": [
+      "Subject playbooks that capture each top teacher's style, lecture flow and signature practices, with “how to copy it” steps",
+      "Per-teacher gap analysis: 3–5 priority changes, a “try saying” line and a next-lecture checklist",
+      "Evidence-first by design: the AI cites chunk IDs only, so every quote, timestamp and ▶ Watch link comes from the real transcript",
+      "Cost-aware: transcripts and analyses are cached by file hash, so only new lectures cost API calls"
+    ],
+    "metrics": [
+      { "value": "86 min", "label": "lecture analysed end to end" },
+      { "value": "1,044", "label": "transcript sentences" },
+      { "value": "134", "label": "verified evidence items" }
+    ],
+    "stack": ["Gemini · Vertex AI", "Deepgram Nova-3", "FastAPI", "FFmpeg", "SQLite", "React"],
+    "visual": "faculty",
+    "link": "https://github.com/khushiYadav-01/Faculty"
   },
   {
     "id": 2,
-    "category": "nlp",
-    "categoryLabel": "NLP",
-    "title": "Internal RAG assistant",
-    "description": "Retrieval-augmented chatbot over internal docs, answering 1,200+ employee queries a week.",
-    "stack": ["LangChain", "pgvector", "OpenAI API"],
-    "link": "#"
+    "category": "data",
+    "categoryLabel": "Document AI · FinTech",
+    "status": "Open source",
+    "title": "Financial Document Intelligence Assistant",
+    "tagline": "Catch the duplicate invoice before anyone pays it twice.",
+    "description": "Upload invoices, receipts or ledgers and it reads them with OCR, turns them into structured records, and cross-checks every one for duplicates, statistical outliers and policy violations, all on a single audit dashboard.",
+    "highlights": [
+      "OCR pipeline for PDF, PNG, JPG and TXT using Tesseract, pdf2image and Pillow",
+      "Automatic flags for duplicate invoices, statistical outliers and policy violations",
+      "Audit dashboard: value processed, value at risk, anomaly breakdown and spend by category",
+      "FastAPI + React, fully containerised with Docker Compose"
+    ],
+    "metrics": [
+      { "value": "4", "label": "document formats" },
+      { "value": "3", "label": "anomaly checks per record" },
+      { "value": "3 / 8", "label": "sample invoices flagged" }
+    ],
+    "stack": ["FastAPI", "Tesseract OCR", "Pandas", "SQLAlchemy", "React", "Docker"],
+    "image": "/projects/fdi-analytics.png",
+    "link": "https://github.com/khushiYadav-01/Financial-Document-Intelligence-Assistant"
   },
   {
     "id": 3,
     "category": "data",
-    "categoryLabel": "Data / MLOps",
-    "title": "Demand forecasting pipeline",
-    "description": "Replaced a spreadsheet forecast with a scheduled model pipeline feeding inventory decisions. Stockouts down 18%.",
-    "stack": ["SQL", "Airflow", "scikit-learn"],
-    "link": "#"
-  },
-  {
-    "id": 4,
-    "category": "cv",
-    "categoryLabel": "Computer Vision",
-    "title": "Defect detection on a production line",
-    "description": "Trained a lightweight vision model to flag defective parts in real time from factory camera feeds.",
-    "stack": ["PyTorch", "OpenCV", "ONNX"],
-    "link": "#"
-  },
-  {
-    "id": 5,
-    "category": "nlp",
-    "categoryLabel": "NLP",
-    "title": "Resume-to-role matcher",
-    "description": "Embedding-based search that ranks candidate resumes against open roles for a recruiting team.",
-    "stack": ["Sentence-BERT", "FAISS", "Flask"],
-    "link": "#"
-  },
-  {
-    "id": 6,
-    "category": "data",
-    "categoryLabel": "Data / MLOps",
-    "title": "Model monitoring dashboard",
-    "description": "Built drift and performance monitoring for five production models, catching two silent failures early.",
-    "stack": ["Python", "Grafana", "Docker"],
-    "link": "#"
+    "categoryLabel": "Publishing AI",
+    "status": "In progress",
+    "title": "Typesetter",
+    "tagline": "From a messy Word file to a print-ready book.",
+    "description": "A Python toolkit that turns authored Word documents and PDFs into structured, print-ready books, question banks, mock tests, magazines and journals, built in gated phases so every layer is tested before the next one starts.",
+    "highlights": [
+      "Book Project mode: authors control every layout and content detail",
+      "Autobook mode: profiles the uploaded files and picks a tested design on its own",
+      "Foundation done: strict document models, inline-markup validation, deterministic IDs and an environment doctor",
+      "Next up: Typst rendering, input readers, an API and a web interface"
+    ],
+    "metrics": [
+      { "value": "5", "label": "print formats" },
+      { "value": "2", "label": "authoring modes" },
+      { "value": "strict", "label": "mypy, pytest & ruff gates" }
+    ],
+    "stack": ["Python 3.11", "Typst", "pytest", "mypy", "ruff", "Gemini"],
+    "visual": "typesetter",
+    "link": "https://github.com/khushiYadav-01/BookFormation"
   }
 ]

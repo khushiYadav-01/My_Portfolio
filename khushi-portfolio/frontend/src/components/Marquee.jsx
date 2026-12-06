@@ -1,6 +1,6 @@
-const ROW1 = ["Python", "PyTorch", "Transformers", "LLM Fine-tuning", "RAG Systems", "LangChain"];
-const ROW2 = ["MLOps", "Docker", "AWS", "FastAPI", "SQL", "Computer Vision"];
-const ACCENT = new Set(["LLM Fine-tuning", "MLOps", "Computer Vision", "Python"]);
+const ROW1 = ["Python", "Gemini", "Vertex AI", "LLMs", "Deepgram", "Prompt Engineering"];
+const ROW2 = ["FastAPI", "React", "Docker", "OCR", "Pandas", "SQL", "Typst"];
+const ACCENT = new Set(["LLMs", "OCR", "Python", "Docker"]);
 
 function Row({ items, reverse }) {
   const loop = [...items, ...items, ...items, ...items]; // long enough for a seamless loop

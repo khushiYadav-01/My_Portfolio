@@ -1,22 +1,22 @@
 import { useEffect, useState } from "react";
 import { ArrowRight } from "../icons";
 
-const ROLES = ["LLM applications", "RAG systems", "computer vision models", "production ML pipelines"];
+const ROLES = ["LLM applications", "document AI pipelines", "multimodal analysis tools", "full-stack AI products"];
 
 const CHIPS = [
   { label: "Python", a: "-90deg", c: "var(--amber)" },
-  { label: "PyTorch", a: "-18deg", c: "var(--coral)" },
+  { label: "Gemini", a: "-18deg", c: "var(--coral)" },
   { label: "LLMs", a: "54deg", c: "var(--violet)" },
-  { label: "MLOps", a: "126deg", c: "var(--teal)" },
-  { label: "RAG", a: "198deg", c: "var(--amber)" }
+  { label: "FastAPI", a: "126deg", c: "var(--teal)" },
+  { label: "OCR", a: "198deg", c: "var(--amber)" }
 ];
 
-// Numbers come straight from the projects section.
+// Numbers come straight from the projects' READMEs.
 const STATS = [
-  { num: "41%", label: "faster support-ticket response" },
-  { num: "1.2k+", label: "employee queries answered weekly" },
-  { num: "18%", label: "fewer stockouts from forecasting" },
-  { num: "5", label: "production models monitored" }
+  { num: "86 min", label: "lecture analysed end to end by Gemini" },
+  { num: "134", label: "verified evidence items from one lecture" },
+  { num: "3", label: "anomaly checks on every invoice" },
+  { num: "5", label: "print formats from one Word file" }
 ];
 
 export default function Hero() {
