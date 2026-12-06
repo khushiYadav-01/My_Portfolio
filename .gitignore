@@ -1,2 +1,20 @@
 .claude/
-.claude
+
+# dependencies (recreated by npm install)
+node_modules/
+
+# build output
+dist/
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+
+# contact-form submissions (visitor names and emails)
+khushi-portfolio/backend/data/messages.json
+
+# logs and OS files
+*.log
+.DS_Store
+Thumbs.db

@@ -14,8 +14,14 @@ app.use(express.json());
 
 // ---------- helpers ----------
 async function readJSON(file) {
-  const raw = await fs.readFile(file, "utf-8");
-  return JSON.parse(raw);
+  try {
+    const raw = await fs.readFile(file, "utf-8");
+    return JSON.parse(raw);
+  } catch (err) {
+    // messages.json is git-ignored, so on a fresh clone it starts out missing.
+    if (err.code === "ENOENT") return [];
+    throw err;
+  }
 }
 async function writeJSON(file, data) {
   await fs.writeFile(file, JSON.stringify(data, null, 2));
