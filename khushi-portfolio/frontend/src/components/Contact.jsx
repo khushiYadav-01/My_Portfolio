@@ -4,8 +4,9 @@ import { ArrowRight, Mail, LinkedIn, GitHub } from "../icons";
 
 export default function Contact() {
   const ref = useReveal();
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "", company: "" });
   const [status, setStatus] = useState(null); // null | "sending" | "sent" | "error"
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -18,10 +19,12 @@ export default function Contact() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form)
       });
-      if (!res.ok) throw new Error("Failed");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Something went wrong.");
       setStatus("sent");
-      setForm({ name: "", email: "", message: "" });
-    } catch {
+      setForm({ name: "", email: "", message: "", company: "" });
+    } catch (err) {
+      setErrorMsg(err.message);
       setStatus("error");
     }
   };
@@ -61,12 +64,25 @@ export default function Contact() {
             <textarea id="f-msg" name="message" placeholder=" " value={form.message} onChange={handleChange} required></textarea>
             <label htmlFor="f-msg">What are you building?</label>
           </div>
+          {/* honeypot: hidden from people, bots fill it in */}
+          <input
+            type="text"
+            name="company"
+            value={form.company}
+            onChange={handleChange}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+          />
           <div className="form-foot">
             <button type="submit" className="btn primary" disabled={status === "sending"}>
               {status === "sending" ? "Sending…" : "Send message"} <ArrowRight />
             </button>
             {status === "sent" && <span className="form-status">✓ Message sent — I'll get back to you soon.</span>}
-            {status === "error" && <span className="form-status err">Something went wrong. Try the email link instead.</span>}
+            {status === "error" && (
+              <span className="form-status err">{errorMsg || "Something went wrong."} You can also use the email link.</span>
+            )}
           </div>
         </form>
       </div>

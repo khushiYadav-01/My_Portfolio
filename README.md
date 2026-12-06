@@ -1,18 +1,64 @@
 # Khushi Yadav — AI Engineer Portfolio
 
-A personal portfolio site built with a **React (Vite) frontend** and a **Node.js / Express backend**. Projects are stored and served through a REST API rather than hardcoded in the UI, so new work can be added without touching any component code.
+A personal portfolio built with **React + Vite** and **Vercel serverless functions**. Projects are served by an API from a single JSON file, so new work can be added without touching any component code.
 
-**Live demo:** _add your deployed link here_
+**Live demo:** _add your Vercel link here_
 
 ---
 
 ## ✨ Features
 
-- Responsive, animated single-page design (dark theme, scroll reveals, orbiting skill chips)
-- Fixed header nav with a mobile hamburger menu
-- "About" section with an animated training-loss-curve timeline of career milestones
-- **Projects section backed by a real API** — filterable by category (NLP/LLMs, Computer Vision, Data/MLOps), scales to any number of entries
-- Working contact form that submits to the backend and stores messages
-- Résumé section with video + downloadable PDF résumé slots
+- Responsive, animated single-page design (dark theme, aurora hero, scroll reveals, orbiting skill chips)
+- Projects shown as case studies with visuals, metrics and highlights, served from `/api/projects`
+- "About" section with an animated training-loss-curve timeline
+- Contact form that emails messages to you through [Resend](https://resend.com) (`/api/contact`), with validation and a spam honeypot
 
 ---
+
+## 📁 Structure
+
+```text
+khushi-portfolio/frontend/      ← the whole app (this is Vercel's Root Directory)
+├── api/                        ← serverless functions (one file = one route)
+│   ├── projects.js             GET /api/projects
+│   ├── contact.js              POST /api/contact
+│   └── _lib/http.js            shared helpers (not a route)
+├── data/projects.json          ← edit this to add or change projects
+├── public/                     ← images and files served as-is
+├── src/                        ← React components and styles
+├── vercel.json
+└── .env.example
+```
+
+---
+
+## 🖥️ Run locally
+
+```powershell
+cd khushi-portfolio/frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. The dev server runs the `api/` functions itself, so no separate backend is needed. Without a `RESEND_API_KEY`, contact-form messages are printed in the terminal instead of emailed.
+
+---
+
+## 🚀 Deploy to Vercel
+
+1. Push this repository to GitHub.
+2. On [vercel.com](https://vercel.com) → **Add New → Project** → import `My_Portfolio`.
+3. Set **Root Directory** to `khushi-portfolio/frontend`. Vercel detects Vite automatically.
+4. Under **Environment Variables**, add:
+   - `RESEND_API_KEY`: create one at https://resend.com/api-keys (free tier).
+   - `CONTACT_TO_EMAIL` (optional): where messages go. Defaults to the address in `api/contact.js`.
+5. Click **Deploy**. Every later `git push` redeploys automatically.
+
+> With Resend's free tier and the default `onboarding@resend.dev` sender, emails can only go to the address you signed up to Resend with, so sign up with the same email you want messages delivered to.
+
+---
+
+## ✏️ Adding a project
+
+Add an entry to `khushi-portfolio/frontend/data/projects.json` and push. Supported fields:
+`title`, `categoryLabel`, `status`, `tagline`, `description`, `highlights[]`, `metrics[{value,label}]`, `stack[]`, `link`, and either `image` (a file in `public/`) or `visual` (`"faculty"` / `"typesetter"` illustrated mock-ups).

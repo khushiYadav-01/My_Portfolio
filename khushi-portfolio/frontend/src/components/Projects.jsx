@@ -116,7 +116,7 @@ export default function Projects() {
 
       {status === "loading" && <div className="glass skeleton" style={{ minHeight: 420 }} />}
       {status === "error" && (
-        <p className="proj-error">Couldn't reach the API. Make sure the backend is running on port 4000.</p>
+        <p className="proj-error">Couldn't load projects right now. Please refresh, or see them on GitHub.</p>
       )}
 
       {status === "ready" && (

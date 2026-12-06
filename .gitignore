@@ -18,3 +18,6 @@ khushi-portfolio/backend/data/messages.json
 *.log
 .DS_Store
 Thumbs.db
+
+# Vercel CLI
+.vercel
