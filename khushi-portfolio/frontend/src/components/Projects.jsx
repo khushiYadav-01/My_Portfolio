@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import { useReveal } from "../useReveal";
 import { spot } from "../spot";
 import { ArrowRight, GitHub } from "../icons";
-import { FacultyVisual, TypesetterVisual, ImageVisual } from "./ProjectVisuals";
+import { FacultyVisual, TypesetterVisual, RecommenderVisual, ImageVisual } from "./ProjectVisuals";
 
 const ACCENTS = ["#f5a524", "#2dd4bf", "#b06cff"];
 
 function Visual({ p }) {
   if (p.visual === "faculty") return <FacultyVisual />;
   if (p.visual === "typesetter") return <TypesetterVisual />;
+  if (p.visual === "recommender") return <RecommenderVisual />;
   if (p.image)
     return <ImageVisual src={p.image} alt={`${p.title} dashboard`} url="localhost:5173 / audit-dashboard" />;
   return null;

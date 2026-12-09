@@ -67,5 +67,28 @@
     "stack": ["Python 3.11", "Typst", "pytest", "mypy", "ruff", "Gemini"],
     "visual": "typesetter",
     "link": "https://github.com/khushiYadav-01/BookFormation"
+  },
+  {
+    "id": 4,
+    "category": "data",
+    "categoryLabel": "Machine Learning · Recommender Systems",
+    "status": "Open source · 136 tests",
+    "title": "Movie Recommendation System",
+    "tagline": "Tell it a few movies you love, and it finds the next one.",
+    "description": "A hybrid recommender trained on 100k MovieLens ratings. It blends content similarity (genres, user tags, era) with SVD collaborative filtering, gives brand-new users personal picks from just a few ratings, and ships with a Streamlit app, a CLI and an honest offline evaluation.",
+    "highlights": [
+      "Three engines in one: TF-IDF content similarity, SVD matrix factorisation, and a weighted hybrid that falls back to content for movies nobody has rated",
+      "New users are folded into the trained model on the fly, so a few ratings are enough and nothing is retrained",
+      "Measured, not guessed: a time-based hold-out with RMSE, Precision@10 and NDCG@10, which also picked the number of SVD factors",
+      "Forgiving search (“the matrx”, “godfather 2”), Bayesian top charts, and a Streamlit app tested in CI"
+    ],
+    "metrics": [
+      { "value": "+35%", "label": "NDCG@10 vs popularity baseline" },
+      { "value": "0.943", "label": "rating RMSE (SVD)" },
+      { "value": "100k", "label": "MovieLens ratings" }
+    ],
+    "stack": ["Python", "scikit-learn", "SciPy", "pandas", "Streamlit", "pytest · GitHub Actions"],
+    "visual": "recommender",
+    "link": "https://github.com/khushiYadav-01/movie-recommendation"
   }
 ]

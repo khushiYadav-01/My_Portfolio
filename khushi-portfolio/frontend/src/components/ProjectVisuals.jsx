@@ -125,6 +125,62 @@ export function TypesetterVisual() {
   );
 }
 
+// Real output of the recommender for "The Matrix" and the real evaluation numbers.
+const PICKS = [
+  { title: "Equilibrium", year: 2002, match: 79, g: ["#ff6a5c", "#b06cff"] },
+  { title: "The Terminator", year: 1984, match: 76, g: ["#2dd4bf", "#1e3c72"] },
+  { title: "Terminator 2", year: 1991, match: 74, g: ["#f5a524", "#c0392b"] }
+];
+
+const NDCG = [
+  { label: "Popularity", value: 0.069 },
+  { label: "Content", value: 0.015 },
+  { label: "SVD", value: 0.094, best: true },
+  { label: "Hybrid", value: 0.091, best: true }
+];
+
+export function RecommenderVisual() {
+  return (
+    <Chrome url="localhost:8501 / similar-movies">
+      <div className="rv">
+        <div className="rv-left">
+          <div className="rv-search">
+            <span className="rv-typed">the matrx</span>
+            <span className="rv-arrow">→</span>
+            <span className="rv-found">The Matrix (1999)</span>
+          </div>
+          <div className="rv-because">Because you liked <b>The Matrix</b> · hybrid</div>
+          <div className="rv-cards">
+            {PICKS.map((p, i) => (
+              <div className="rv-card" key={p.title} style={{ animationDelay: `${i * 0.12}s` }}>
+                <div className="rv-poster" style={{ background: `linear-gradient(135deg,${p.g[0]},${p.g[1]})` }}>
+                  <span>{p.title}</span>
+                  <small>{p.year}</small>
+                </div>
+                <span className="rv-match">{p.match}% match</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rv-right">
+          <div className="rv-title">Evaluation</div>
+          <div className="rv-sub">NDCG@10 on hidden ratings</div>
+          {NDCG.map((m) => (
+            <div className={`rv-metric ${m.best ? "best" : ""}`} key={m.label}>
+              <div className="rv-metric-head"><span>{m.label}</span><em>{m.value.toFixed(3)}</em></div>
+              <div className="rv-bar"><i style={{ width: `${(m.value / 0.1) * 100}%` }} /></div>
+            </div>
+          ))}
+          <div className="rv-note">
+            <small>RMSE</small> 0.943
+          </div>
+        </div>
+      </div>
+    </Chrome>
+  );
+}
+
 export function ImageVisual({ src, alt, url }) {
   return (
     <Chrome url={url}>
