@@ -4,6 +4,28 @@ A personal portfolio built with **React + Vite** and **Vercel serverless functio
 
 **Live demo:** _add your Vercel link here_
 
+![Portfolio home page](docs/screenshots/hero.png)
+
+---
+
+## 📸 Screenshots
+
+### Projects
+
+![Projects shown as case studies](docs/screenshots/projects.png)
+
+### Expertise and About
+
+| Expertise | About |
+| --- | --- |
+| ![Expertise section](docs/screenshots/expertise.png) | ![About section with the loss-curve timeline](docs/screenshots/about.png) |
+
+### Contact and mobile
+
+| Contact | Mobile |
+| --- | --- |
+| ![Contact section](docs/screenshots/contact.png) | <img src="docs/screenshots/mobile.png" alt="Home page on a phone" width="240"> |
+
 ---
 
 ## ✨ Features
