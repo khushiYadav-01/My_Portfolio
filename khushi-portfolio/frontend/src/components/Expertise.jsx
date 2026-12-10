@@ -6,7 +6,7 @@ const AREAS = [
   {
     size: "b-lg",
     icon: Spark,
-    c: "var(--iris)",
+    c: "var(--accent)",
     title: "LLM & Multimodal AI",
     text: "Pipelines where Gemini reads transcripts and video frames together, with answers grounded in cited evidence so every claim can be traced back to a real moment.",
     tools: ["Gemini · Vertex AI", "Deepgram", "Prompt design", "FFmpeg", "Caching"]
@@ -14,7 +14,7 @@ const AREAS = [
   {
     size: "b-sm",
     icon: Eye,
-    c: "var(--rose)",
+    c: "var(--peach)",
     title: "Document AI & OCR",
     text: "Turning invoices, PDFs and Word files into clean, structured data.",
     tools: ["Tesseract", "pdf2image", "Pillow"]
@@ -22,7 +22,7 @@ const AREAS = [
   {
     size: "b-md",
     icon: Layers,
-    c: "var(--lilac)",
+    c: "var(--sky)",
     title: "Full-stack AI Products",
     text: "FastAPI backends, React dashboards and Docker setups, so a model ships as something people can actually click on.",
     tools: ["FastAPI", "React", "Docker", "SQLAlchemy"]
@@ -68,12 +68,12 @@ export default function Expertise() {
                 <svg className="viz" viewBox="0 0 200 200" aria-hidden="true">
                   {[0, 1, 2, 3, 4].map((r) =>
                     [0, 1, 2, 3, 4].map((c) => (
-                      <circle key={`${r}-${c}`} cx={20 + c * 40} cy={20 + r * 40} r="3" fill="rgba(91,95,214,0.28)" />
+                      <circle key={`${r}-${c}`} cx={20 + c * 40} cy={20 + r * 40} r="3" fill="rgba(255,107,145,0.28)" />
                     ))
                   )}
                   <path
                     d="M20 20 L60 60 L100 20 L140 100 L180 60 M60 140 L100 100 L140 180 M20 180 L60 140 L100 180"
-                    stroke="rgba(91,95,214,0.25)"
+                    stroke="rgba(255,107,145,0.25)"
                     fill="none"
                   />
                 </svg>

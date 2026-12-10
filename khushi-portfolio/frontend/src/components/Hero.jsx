@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "../icons";
 import Badge from "./Badge";
 
@@ -43,18 +43,41 @@ function BigName() {
   );
 }
 
+// The card swings for everyone, so there is always a button to stop it.
+function startsMoving() {
+  try {
+    return localStorage.getItem("badge-motion") !== "off";
+  } catch {
+    return true; // storage blocked
+  }
+}
+
 export default function Hero() {
+  const [moving, setMoving] = useState(startsMoving);
+
+  const toggleMotion = () => {
+    setMoving(!moving);
+    try {
+      localStorage.setItem("badge-motion", moving ? "off" : "on");
+    } catch {
+      /* storage blocked */
+    }
+  };
+
   return (
     <section id="home">
       <div className="hero-top">
         <div className="hero-intro load" style={{ "--d": "0.1s" }}>
-          <p className="hero-meet">
-            Meet the AI engineer
-            <span>behind the work.</span>
-          </p>
-          <div className="status-pill">
-            <span className="pulse-dot"></span>
-            <span><b>Open to opportunities</b> · Bengaluru, India</span>
+          <div className="hero-status">
+            <div className="status-pill">
+              <span className="pulse-dot"></span>
+              <span><b>Open to opportunities</b> · Bengaluru, India</span>
+            </div>
+            <button type="button" className="hero-motion" onClick={toggleMotion} aria-label={moving ? "Stop the ID card swinging" : "Let the ID card swing"}>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d={moving ? "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" : "M8 5v14l11-7z"} />
+              </svg>
+            </button>
           </div>
         </div>
 
@@ -75,7 +98,7 @@ export default function Hero() {
       </div>
 
       <BigName />
-      <Badge />
+      <Badge moving={moving} />
     </section>
   );
 }

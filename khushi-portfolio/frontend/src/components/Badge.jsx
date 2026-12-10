@@ -18,8 +18,8 @@ const FlipIcon = () => (
   </svg>
 );
 
-// An ID card on a lanyard. Drag it to swing it, click it to turn it over.
-export default function Badge() {
+// An ID card on a lanyard that keeps swinging while `moving`. Drag it to swing it, click it to turn it over.
+export default function Badge({ moving }) {
   const host = useRef(null);
   const card = useRef(null);
   const shadow = useRef(null);
@@ -31,7 +31,7 @@ export default function Badge() {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const el = card.current;
     const pts = [];
-    const s = { flip: 0, turn: 0, spin: 0, drag: null, time: 0 };
+    const s = { flip: 0, turn: 0, spin: 0, drag: null, time: 0, moving: false, held: false, wind: 0 };
     let cw = 0;
     let lengths = [];
     let raf = 0;
@@ -58,7 +58,9 @@ export default function Badge() {
 
     const step = () => {
       s.time += STEP;
-      const breeze = still ? 0 : Math.sin(s.time * 0.9) * 34 + Math.sin(s.time * 2.3) * 14;
+      // The wind drops while the cursor or focus is on the card, so its links are easy to hit.
+      s.wind += ((s.moving && !s.held ? 1 : 0) - s.wind) * STEP * 2;
+      const breeze = s.wind * (Math.sin(s.time * 1.3) * 330 + Math.sin(s.time * 2.1) * 70);
       for (let i = 1; i <= ROPE; i++) {
         const p = pts[i];
         if (i === ROPE && s.drag) {
@@ -91,7 +93,7 @@ export default function Badge() {
           b.y -= dy * k * wb;
         }
       const speed = (pts[ROPE].x - pts[ROPE].px) / STEP;
-      const goal = s.flip + Math.max(-38, Math.min(38, speed * 0.035));
+      const goal = s.flip + s.wind * Math.sin(s.time * 0.8) * 16 + Math.max(-38, Math.min(38, speed * 0.035));
       s.spin += ((goal - s.turn) * 75 - s.spin * 8) * STEP;
       s.turn += s.spin * STEP;
       calm = !s.drag && Math.abs(speed) < 1 && Math.abs(s.spin) < 0.5 && Math.abs(s.flip - s.turn) < 0.2 ? calm + 1 : 0;
@@ -122,8 +124,7 @@ export default function Badge() {
         carry -= STEP;
       }
       draw();
-      // With reduced motion it only moves while someone is playing with it.
-      raf = visible && !(still && calm > 60) ? requestAnimationFrame(frame) : 0;
+      raf = visible && !(!s.moving && calm > 60) ? requestAnimationFrame(frame) : 0;
     };
     const wake = () => {
       if (raf || !visible) return;
@@ -139,8 +140,17 @@ export default function Badge() {
       turnTo(side) {
         s.flip = side ? 180 : 0;
         wake();
+      },
+      swing(on) {
+        s.moving = on;
+        wake();
       }
     };
+    const hold = () => {
+      s.held = el.matches(":hover") || !!el.querySelector(":focus-visible");
+    };
+    const holdOn = ["pointerenter", "pointerleave", "focusin", "focusout"];
+    holdOn.forEach((n) => el.addEventListener(n, hold));
 
     let press = null;
     let moved = false;
@@ -189,13 +199,14 @@ export default function Badge() {
       wake();
     });
     io.observe(el);
-    if (!still) wake();
+    wake();
 
     return () => {
       cancelAnimationFrame(raf);
       visible = false;
       ro.disconnect();
       io.disconnect();
+      holdOn.forEach((n) => el.removeEventListener(n, hold));
       el.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
@@ -205,6 +216,7 @@ export default function Badge() {
   }, []);
 
   useEffect(() => sim.current?.turnTo(flipped), [flipped]);
+  useEffect(() => sim.current?.swing(moving), [moving]);
 
   return (
     <div className="badge" ref={host}>
@@ -219,7 +231,7 @@ export default function Badge() {
         <span className="badge-clip" aria-hidden="true" />
         <div className="badge-face" inert={flipped ? "" : undefined}>
           <span className="badge-slot" aria-hidden="true" />
-          <img src="/khushi-yadav.jpg" alt="Khushi Yadav" width="693" height="770" draggable="false" />
+          <img src="/khushi-yadav.jpg" alt="Khushi Yadav" width="756" height="756" draggable="false" />
           <div className="badge-foot">
             <div>
               <strong>Khushi Yadav</strong>

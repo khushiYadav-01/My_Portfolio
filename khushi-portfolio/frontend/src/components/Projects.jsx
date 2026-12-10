@@ -5,7 +5,7 @@ import { ArrowRight, GitHub } from "../icons";
 import Workbench from "./Workbench";
 import { FacultyVisual, TypesetterVisual, RecommenderVisual, ImageVisual } from "./ProjectVisuals";
 
-const ACCENTS = ["#5b5fd6", "#0c8a78", "#c93a78", "#b9571a"];
+const ACCENTS = ["#ff6b91", "#5fd9b4", "#7fd4dc", "#ffb27a"];
 
 function Visual({ p }) {
   if (p.visual === "faculty") return <FacultyVisual />;

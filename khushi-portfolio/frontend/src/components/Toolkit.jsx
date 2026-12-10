@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { useReveal } from "../useReveal";
 
 const PROJECTS = [
-  { id: "faculty", name: "Faculty Excellence Studio", kind: "Multimodal AI", c: "#5b5fd6" },
-  { id: "finance", name: "Financial Document Intelligence", kind: "Document AI", c: "#0fa08b" },
-  { id: "typesetter", name: "Typesetter", kind: "Publishing AI", c: "#e0508b" },
-  { id: "movies", name: "Movie Recommendation System", kind: "Machine learning", c: "#e07a2f" }
+  { id: "faculty", name: "Faculty Excellence Studio", kind: "Multimodal AI", c: "#ff6b91" },
+  { id: "finance", name: "Financial Document Intelligence", kind: "Document AI", c: "#5fd9b4" },
+  { id: "typesetter", name: "Typesetter", kind: "Publishing AI", c: "#6fc3f0" },
+  { id: "movies", name: "Movie Recommendation System", kind: "Machine learning", c: "#ffb27a" }
 ];
 
 // Which project uses which tool (keep in step with data/projects.json).
@@ -128,7 +128,7 @@ export default function Toolkit() {
         const b = pts[j];
         const depth = (a.z + b.z + 2.6) / 4.6;
         g.globalAlpha = Math.max(0, depth) * (lit ? 0.5 * Math.min(glow[i], glow[j]) : 0.24);
-        g.strokeStyle = lit ? PROJECTS.find((q) => q.id === (p && t === null ? p : shared[0])).c : "#6a66c9";
+        g.strokeStyle = lit ? PROJECTS.find((q) => q.id === (p && t === null ? p : shared[0])).c : "#8f9bb8";
         g.lineWidth = lit ? 1.2 : 0.8;
         g.beginPath();
         g.moveTo(a.x, a.y);
@@ -138,7 +138,7 @@ export default function Toolkit() {
           // a pulse of data running along the link
           const u = (now / 1800 + i * 0.13 + j * 0.07) % 1;
           g.globalAlpha = Math.max(0, depth) * 0.9;
-          g.fillStyle = "#15142b";
+          g.fillStyle = "#fff";
           g.beginPath();
           g.arc(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, 1.5, 0, 7);
           g.fill();
@@ -234,7 +234,7 @@ export default function Toolkit() {
           })}
         </div>
 
-        <div className="kit-stage reveal" ref={stage} style={{ "--c": colour || "#9b7ff0" }}>
+        <div className="kit-stage reveal" ref={stage} style={{ "--c": colour || "#ff6b91" }}>
           <canvas ref={canvas} aria-hidden="true" />
           {TOOLS.map((t, i) => (
             <button

@@ -39,13 +39,13 @@ export default function About() {
           >
             <defs>
               <linearGradient id="lossGrad" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0%" stopColor="#5b5fd6" />
-                <stop offset="50%" stopColor="#9b7ff0" />
-                <stop offset="100%" stopColor="#e8558f" />
+                <stop offset="0%" stopColor="#ff6b91" />
+                <stop offset="50%" stopColor="#ffa48f" />
+                <stop offset="100%" stopColor="#7fd4dc" />
               </linearGradient>
               <linearGradient id="areaGrad" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor="rgba(139,120,235,0.25)" />
-                <stop offset="100%" stopColor="rgba(139,120,235,0)" />
+                <stop offset="0%" stopColor="rgba(255,107,145,0.25)" />
+                <stop offset="100%" stopColor="rgba(255,107,145,0)" />
               </linearGradient>
             </defs>
             <g className="curve-grid">

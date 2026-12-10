@@ -36,8 +36,8 @@ function landPoints() {
   const pos = [];
   const col = [];
   const home = at(...HOME);
-  const near = new Color("#e8558f");
-  const far = new Color("#6266d6");
+  const near = new Color("#ff6b91");
+  const far = new Color("#86b8cc");
   const c = new Color();
   for (let i = 0; i < LAND_COUNT; i++) {
     if (!(bits.charCodeAt(i >> 3) & (1 << (i & 7)))) continue;
@@ -67,7 +67,7 @@ function makeArc(city) {
       fragmentShader: `uniform float uHead; varying float vT; void main(){
         float d = uHead - vT;
         float a = d < 0.0 ? 0.0 : smoothstep(0.5, 0.0, d);
-        gl_FragColor = vec4(mix(vec3(0.36,0.37,0.84), vec3(0.88,0.25,0.5), a), a); }`,
+        gl_FragColor = vec4(mix(vec3(0.5,0.83,0.86), vec3(1.0,0.42,0.57), a), a); }`,
       transparent: true,
       depthWrite: false
     })
@@ -84,14 +84,14 @@ export function mountGlobe(host, onLabel) {
     landPoints(),
     new PointsMaterial({ size: 0.0175, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false })
   );
-  const core = new Mesh(new SphereGeometry(0.99, 64, 48), new MeshBasicMaterial({ color: "#e6e5f7" }));
+  const core = new Mesh(new SphereGeometry(0.99, 64, 48), new MeshBasicMaterial({ color: "#191d2b" }));
   const halo = new Mesh(
     new SphereGeometry(1.16, 64, 48),
     new ShaderMaterial({
       vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(mv.xyz); gl_Position = projectionMatrix * mv; }`,
       fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){
         float f = pow(clamp(dot(vN, vV), 0.0, 1.0), 2.6) * 0.95;
-        vec3 c = mix(vec3(0.45,0.46,0.92), vec3(0.93,0.45,0.68), clamp(vN.x * 0.6 + 0.4, 0.0, 1.0));
+        vec3 c = mix(vec3(0.3,0.55,0.65), vec3(1.0,0.42,0.57), clamp(vN.x * 0.6 + 0.4, 0.0, 1.0));
         gl_FragColor = vec4(c, f); }`,
       side: BackSide,
       transparent: true,
@@ -104,7 +104,7 @@ export function mountGlobe(host, onLabel) {
   const beacon = new Group();
   beacon.position.copy(at(...HOME, 1.004));
   beacon.lookAt(at(...HOME, 2));
-  const mat = () => new MeshBasicMaterial({ color: "#e0407f", transparent: true, side: DoubleSide, depthWrite: false });
+  const mat = () => new MeshBasicMaterial({ color: "#ff6b91", transparent: true, side: DoubleSide, depthWrite: false });
   const rings = [0, 1].map(() => new Mesh(new RingGeometry(0.9, 1, 48), mat()));
   beacon.add(new Mesh(new CircleGeometry(0.014, 24), mat()), ...rings);
   globe.add(beacon);
@@ -121,7 +121,7 @@ export function mountGlobe(host, onLabel) {
   }
   const starGeo = new BufferGeometry();
   starGeo.setAttribute("position", new BufferAttribute(starPos, 3));
-  const stars = new Points(starGeo, new PointsMaterial({ color: "#8a86d8", size: 0.028, transparent: true, opacity: 0.7 }));
+  const stars = new Points(starGeo, new PointsMaterial({ color: "#8f9bb8", size: 0.028, transparent: true, opacity: 0.7 }));
 
   let burst = 0;
   const v = new Vector3();
