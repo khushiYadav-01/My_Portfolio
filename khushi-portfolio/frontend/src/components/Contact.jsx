@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useReveal } from "../useReveal";
+import Globe from "./Globe";
 import { ArrowRight, Mail, LinkedIn, GitHub } from "../icons";
 
 export default function Contact() {
@@ -31,6 +32,7 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={ref}>
+      <Globe sent={status === "sent"} />
       <div className="glass contact-panel reveal">
         <div>
           <div className="eyebrow">Get in touch</div>

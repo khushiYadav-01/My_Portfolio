@@ -60,7 +60,7 @@ export default function Expertise() {
           return (
             <article
               key={a.title}
-              className={`glass spot reveal ${a.size}`}
+              className={`glass spot tilt reveal ${a.size}`}
               style={{ "--d": `${0.08 * i}s`, "--c": a.c }}
               onMouseMove={spot}
             >

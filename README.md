@@ -14,6 +14,10 @@ A personal portfolio built with **React + Vite** and **Vercel serverless functio
 
 ![Projects shown as case studies](docs/screenshots/projects.png)
 
+![Interactive 3D toolkit with one project selected](docs/screenshots/toolkit.png)
+
+![Work experience section](docs/screenshots/experience.png)
+
 ### Expertise and About
 
 | Expertise | About |
@@ -30,7 +34,12 @@ A personal portfolio built with **React + Vite** and **Vercel serverless functio
 
 ## ✨ Features
 
-- Responsive, animated single-page design (dark theme, aurora hero, scroll reveals, orbiting skill chips)
+- Responsive, animated single-page design (dark theme, aurora background, scroll reveals)
+- 3D hero (three.js): thousands of particles that morph between shapes for each kind of work; drag to rotate
+- Interactive 3D toolkit: pick a project to light up its tools, or a tool to see where it was used
+- Dotted 3D globe above the contact form that reacts when a message is sent
+- Work experience section (edit `JOBS` in `src/components/Experience.jsx`)
+- Respects the system "reduce motion" setting
 - Projects shown as case studies with visuals, metrics and highlights, served from `/api/projects`
 - "About" section with an animated training-loss-curve timeline
 - Contact form that emails messages to you through [Resend](https://resend.com) (`/api/contact`), with validation and a spam honeypot
