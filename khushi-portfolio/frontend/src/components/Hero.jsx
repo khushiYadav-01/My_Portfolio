@@ -1,49 +1,70 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "../icons";
 
-// Each role has a matching 3D shape that the particles form.
+// Each role is shown with the project that proves it, running on the 3D monitor.
 const ROLES = [
-  { word: "things that ship", shape: "monogram", label: "Khushi Yadav" },
-  { word: "LLM applications", shape: "network", label: "Neural network" },
-  { word: "document AI pipelines", shape: "pages", label: "Documents" },
-  { word: "multimodal analysis tools", shape: "media", label: "Audio and video" },
-  { word: "full-stack AI products", shape: "stack", label: "Full stack" }
+  { word: "multimodal analysis tools", demo: "faculty", label: "Faculty Studio" },
+  { word: "document AI pipelines", demo: "finance", label: "Finance AI" },
+  { word: "publishing automation", demo: "typesetter", label: "Typesetter" },
+  { word: "recommender systems", demo: "movies", label: "Movie Picks" }
 ];
+
+// The visitor's own choice wins; otherwise follow the system's reduced-motion setting.
+function startsMoving() {
+  try {
+    const saved = localStorage.getItem("hero-motion");
+    if (saved) return saved === "on";
+  } catch {
+    /* storage blocked */
+  }
+  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 export default function Hero() {
   const [i, setI] = useState(0);
   const [live, setLive] = useState(false);
+  const [moving, setMoving] = useState(startsMoving);
   const host = useRef(null);
-  const particles = useRef(null);
-  const shown = useRef(0);
+  const desk = useRef(null);
+  const now = useRef({});
+  now.current = { i, moving };
 
-  // Restarts whenever i changes, so a picked shape gets its full time on screen.
+  // Restarts whenever i changes, so a picked project gets its full time on screen.
   useEffect(() => {
-    const t = setTimeout(() => setI((v) => (v + 1) % ROLES.length), 5200);
+    if (!moving) return;
+    const t = setTimeout(() => setI((v) => (v + 1) % ROLES.length), 6500);
     return () => clearTimeout(t);
-  }, [i]);
+  }, [i, moving]);
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([import("../three/particles"), document.fonts?.load("800 190px Inter").catch(() => {})])
-      .then(([{ mountParticles }]) => {
+    const fonts = ["600 30px Inter", "500 33px 'JetBrains Mono'", "400 58px 'Instrument Serif'"];
+    Promise.all([import("../three/desk"), ...fonts.map((f) => document.fonts?.load(f).catch(() => {}))])
+      .then(([{ mountDesk }]) => {
         if (cancelled) return;
-        particles.current = mountParticles(host.current, ROLES[shown.current].shape);
+        desk.current = mountDesk(host.current, ROLES[now.current.i].demo, now.current.moving);
         setLive(true);
       })
       .catch(() => {}); // no WebGL: the static monogram stays
     return () => {
       cancelled = true;
-      particles.current?.dispose();
-      particles.current = null;
+      desk.current?.dispose();
+      desk.current = null;
     };
   }, []);
 
-  useEffect(() => {
-    if (shown.current === i) return;
-    shown.current = i;
-    particles.current?.morph(ROLES[i].shape);
-  }, [i]);
+  useEffect(() => desk.current?.show(ROLES[i].demo), [i]);
+
+  const toggleMotion = () => {
+    const on = !moving;
+    setMoving(on);
+    desk.current?.setMotion(on);
+    try {
+      localStorage.setItem("hero-motion", on ? "on" : "off");
+    } catch {
+      /* storage blocked */
+    }
+  };
 
   return (
     <section id="home">
@@ -89,25 +110,25 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="morph load" style={{ "--d": "0.3s" }}>
-          <div className="morph-glow" aria-hidden="true" />
-          <div className="morph-stage" ref={host} aria-hidden="true">
-            {!live && <span className="morph-fallback grad-text">KY</span>}
+        <div className="desk load" style={{ "--d": "0.3s" }}>
+          <div className="desk-glow" aria-hidden="true" />
+          <div className="desk-stage" ref={host} aria-hidden="true">
+            {!live && <span className="desk-fallback grad-text">KY</span>}
           </div>
           {live && (
-            <div className="morph-nav" role="group" aria-label="Choose a 3D shape">
-              {ROLES.map((r, k) => (
-                <button
-                  key={r.shape}
-                  type="button"
-                  className={k === i ? "on" : ""}
-                  aria-label={r.label}
-                  aria-pressed={k === i}
-                  onClick={() => setI(k)}
-                >
-                  <i />
-                </button>
-              ))}
+            <div className="desk-nav">
+              <div role="group" aria-label="Project on the 3D monitor">
+                {ROLES.map((r, k) => (
+                  <button key={r.demo} type="button" className={k === i ? "on" : ""} aria-pressed={k === i} onClick={() => setI(k)}>
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+              <button type="button" className="desk-motion" onClick={toggleMotion} aria-label={moving ? "Pause 3D animation" : "Play 3D animation"}>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d={moving ? "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" : "M8 5v14l11-7z"} />
+                </svg>
+              </button>
             </div>
           )}
         </div>

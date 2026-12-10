@@ -148,10 +148,10 @@ export function mountGlobe(host, onLabel) {
       arcs.forEach((a) => {
         a.t += dt * (burst > 0 ? 1.1 : 0.45);
         if (a.t > 1.6) a.t = -0.5 - Math.random() * 3;
-        a.line.material.uniforms.uHead.value = stage.reduced ? 1 : a.t;
+        a.line.material.uniforms.uHead.value = stage.still ? 1 : a.t;
       });
       rings.forEach((r, i) => {
-        const p = stage.reduced ? 0.4 + i * 0.3 : (time * (0.45 + burst) + i * 0.5) % 1;
+        const p = stage.still ? 0.4 + i * 0.3 : (time * (0.45 + burst) + i * 0.5) % 1;
         r.scale.setScalar(0.02 + p * (0.1 + burst * 0.25));
         r.material.opacity = 1 - p;
       });

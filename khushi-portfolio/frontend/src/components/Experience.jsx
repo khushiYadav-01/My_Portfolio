@@ -6,11 +6,15 @@ const JOBS = [
   {
     role: "AI Intern",
     company: "Physics Wallah (PW)",
-    mark: "PW",
-    type: "Internship",
-    place: "Noida, Uttar Pradesh, India",
-    mode: "On-site",
-    start: [2026, 9]
+    mark: ["P", "W"],
+    meta: ["Internship", "On-site", "Noida, Uttar Pradesh"],
+    start: [2026, 9],
+    points: [
+      "Building Faculty Excellence Studio, which compares a teacher's recorded lectures with top-faculty playbooks and writes a personal training plan.",
+      "Transcribing lectures with Deepgram, then having Gemini read the full transcript alongside sampled board frames.",
+      "Keeping every insight traceable: quotes, timestamps and watch links come from the stored transcript, never from the model.",
+      "Cutting AI cost by reusing saved analyses, so only new lectures need fresh Gemini calls."
+    ]
   }
 ];
 
@@ -36,21 +40,25 @@ function duration(n) {
 function Job({ job }) {
   const months = monthsOf(job);
   const current = !job.end;
-  const range = `${monthName(...job.start)} ${job.start[0]} – ${current ? "Present" : `${monthName(...job.end)} ${job.end[0]}`}`;
 
   return (
-    <article className="glass spot tilt job reveal" onMouseMove={spot}>
-      <div className="job-mark" aria-hidden="true"><span>{job.mark}</span></div>
-
-      <div className="job-info">
+    <li className="tl-item reveal">
+      <article className="glass spot tl-card" onMouseMove={spot}>
         <h3>{job.role}</h3>
-        <p className="job-company">{job.company}</p>
-        <p className="job-meta">{job.type} · {job.mode} · {job.place}</p>
+        <p className="tl-company">{job.company}</p>
+        <p className="tl-meta">{job.meta.join(" · ")}</p>
+        <ul>
+          {job.points.map((p) => <li key={p}>{p}</li>)}
+        </ul>
+      </article>
+
+      <div className="tl-node" aria-hidden="true">
+        <span>{job.mark[0]}<i>{job.mark[1]}</i></span>
       </div>
 
-      <div className="job-time">
-        {current && <span className="job-now"><span className="pulse-dot" /> Working here now</span>}
-        <p><b>{duration(months.length)}</b>{range}</p>
+      <div className="tl-date">
+        <b>{monthName(...job.start)} {job.start[0]} – {current ? "Present" : `${monthName(...job.end)} ${job.end[0]}`}</b>
+        <p>{duration(months.length)}</p>
         <div className="job-months" aria-hidden="true">
           {months.slice(-12).map(({ y, m }, i, all) => (
             <span key={`${y}-${m}`} className={current && i === all.length - 1 ? "live" : ""} style={{ "--i": i }}>
@@ -59,8 +67,9 @@ function Job({ job }) {
             </span>
           ))}
         </div>
+        {current && <span className="job-now"><span className="pulse-dot" /> Working here now</span>}
       </div>
-    </article>
+    </li>
   );
 }
 
@@ -69,17 +78,13 @@ export default function Experience() {
 
   return (
     <section id="experience" ref={ref}>
-      <div className="section-head">
-        <div className="reveal">
-          <div className="eyebrow">Work experience</div>
-          <h2 className="section-title">
-            Where I'm putting it <span className="serif grad-text">to work.</span>
-          </h2>
-        </div>
+      <div className="tl-head reveal">
+        <div className="eyebrow">What I have done so far</div>
+        <h2 className="section-title">Work <span className="serif grad-text">experience.</span></h2>
       </div>
-      <div className="jobs">
+      <ol className="tl">
         {JOBS.map((j) => <Job key={j.company + j.start} job={j} />)}
-      </div>
+      </ol>
     </section>
   );
 }
