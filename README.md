@@ -34,8 +34,9 @@ A personal portfolio built with **React + Vite** and **Vercel serverless functio
 
 ## ✨ Features
 
-- Responsive, animated single-page design (dark theme, aurora background, scroll reveals)
-- 3D desk in the hero (three.js): drag to turn it, pick a project to run on the monitor, and a small robot that follows the cursor
+- Responsive, animated single-page design (light lavender theme, scroll reveals)
+- ID card on a lanyard in the hero: drag it to swing it, click it to flip to contact links and a LinkedIn QR code
+- 3D desk above the case studies (three.js): drag to turn it, pick a project to run on the monitor, and a small robot that follows the cursor
 - Interactive 3D toolkit: pick a project to light up its tools, or a tool to see where it was used
 - Dotted 3D globe above the contact form that reacts when a message is sent
 - Work experience timeline (edit `JOBS` in `src/components/Experience.jsx`)

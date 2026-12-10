@@ -38,8 +38,8 @@ function add(parent, geometry, material, x = 0, y = 0, z = 0) {
 }
 const rounded = (w, h, d, r = 0.04, segments = r > 0.08 ? 5 : 2) => new RoundedBoxGeometry(w, h, d, segments, r);
 
-// amber -> coral -> violet, the site's gradient
-const STOPS = ["#f5a524", "#ff6a5c", "#b06cff"].map((c) => new Color(c));
+// iris -> lilac -> rose, the site's gradient
+const STOPS = ["#5b5fd6", "#9b7ff0", "#e8558f"].map((c) => new Color(c));
 function brand(t, out = new Color()) {
   const k = (((t % 1) + 1) % 1) * 3;
   const i = Math.floor(k);
@@ -99,7 +99,7 @@ function buildTower(desk) {
   const pc = new Group();
   pc.position.set(2.3, 0, -0.25);
   desk.add(pc);
-  add(pc, rounded(0.94, 1.95, 1.25, 0.06), std("#34323f", 0.35, 0.55), 0, 1.0, 0);
+  add(pc, rounded(0.94, 1.95, 1.25, 0.06), std("#f3f1fc", 0.4, 0.1), 0, 1.0, 0);
   add(pc, rounded(0.8, 1.8, 0.03, 0.01), std("#0d0c13", 0.25, 0.3), 0, 1.0, 0.625);
   add(pc, rounded(0.02, 1.6, 1.0, 0.008), std("#0d0c13", 0.12, 0.4), -0.47, 1.02, 0);
   const strips = [0, 1, 2].map((i) => add(pc, rounded(0.012, 0.05, 0.8, 0.005), glow("#fff"), -0.485, 0.55 + i * 0.45, 0));
@@ -136,7 +136,7 @@ function buildTower(desk) {
 // A small desk robot on a pile of books. Its head follows the visitor's cursor.
 function buildRobot(desk) {
   const x = -2.25;
-  [["#b4472f", 0.98, 0.1], ["#e0a03a", 0.9, -0.08], ["#6d4bb5", 0.94, 0.05]].forEach(([c, w, turn], i) => {
+  [["#4b4fc4", 0.98, 0.1], ["#e8558f", 0.9, -0.08], ["#9b7ff0", 0.94, 0.05]].forEach(([c, w, turn], i) => {
     const book = new Group();
     book.position.set(x, 0.09 + i * 0.165, -0.1);
     book.rotation.y = turn;
@@ -152,7 +152,7 @@ function buildRobot(desk) {
   const dark = std("#191722", 0.25, 0.2);
   add(bot, rounded(0.46, 0.4, 0.34, 0.13), white, 0, 0.27, 0);
   [-0.12, 0.12].forEach((fx) => add(bot, new CapsuleGeometry(0.065, 0.07, 6, 16), dark, fx, 0.07, 0.03));
-  const heart = add(bot, new SphereGeometry(0.035, 16, 16), glow("#f5a524"), 0, 0.3, 0.165);
+  const heart = add(bot, new SphereGeometry(0.035, 16, 16), glow("#e8558f"), 0, 0.3, 0.165);
   const arms = [-1, 1].map((s) => {
     const arm = new Group();
     arm.position.set(s * 0.26, 0.4, 0);
@@ -170,7 +170,7 @@ function buildRobot(desk) {
   const smile = add(head, new TorusGeometry(0.05, 0.012, 8, 20, Math.PI), glow("#5ff0dc"), 0, 0.185, 0.268);
   smile.rotation.z = Math.PI;
   add(head, new CylinderGeometry(0.012, 0.012, 0.16, 8), dark, 0, 0.6, 0);
-  const tip = add(head, new SphereGeometry(0.045, 16, 16), glow("#ff6a5c"), 0, 0.7, 0);
+  const tip = add(head, new SphereGeometry(0.045, 16, 16), glow("#e8558f"), 0, 0.7, 0);
 
   return (time, look) => {
     head.rotation.y = look.x * 0.75 + 0.25;
@@ -192,17 +192,17 @@ export function mountDesk(host, first, motion) {
   desk.position.y = -1.08;
   rig.add(desk);
 
-  add(desk, rounded(6.1, 0.14, 2.5, 0.06), std("#4a3040", 0.55, 0.05), 0, -0.07, 0.12);
-  const led = add(desk, rounded(5.8, 0.025, 0.02, 0.01), glow("#ff6a5c"), 0, -0.1, 1.375);
-  add(desk, rounded(3.5, 0.016, 1.0, 0.008), std("#1c1a26", 0.9), 0.22, 0.01, 0.62);
+  add(desk, rounded(6.1, 0.14, 2.5, 0.06), std("#b9b4ea", 0.55, 0.05), 0, -0.07, 0.12);
+  const led = add(desk, rounded(5.8, 0.025, 0.02, 0.01), glow("#9b7ff0"), 0, -0.1, 1.375);
+  add(desk, rounded(3.5, 0.016, 1.0, 0.008), std("#4b4894", 0.9), 0.22, 0.01, 0.62);
   const mouse = add(desk, new SphereGeometry(0.14, 32, 24), std("#f1ece6", 0.35), 1.35, 0.03, 0.62);
   mouse.scale.set(0.8, 0.6, 1.3);
   const mug = new Group();
   mug.position.set(-1.38, 0, 0.75);
   desk.add(mug);
-  add(mug, new CylinderGeometry(0.15, 0.13, 0.32, 32), std("#ff7a5c", 0.4), 0, 0.17, 0);
+  add(mug, new CylinderGeometry(0.15, 0.13, 0.32, 32), std("#e8558f", 0.4), 0, 0.17, 0);
   add(mug, new CylinderGeometry(0.128, 0.128, 0.01, 32), std("#2b160d", 0.2), 0, 0.327, 0);
-  add(mug, new TorusGeometry(0.085, 0.022, 12, 24), std("#ff7a5c", 0.4), -0.16, 0.17, 0);
+  add(mug, new TorusGeometry(0.085, 0.022, 12, 24), std("#e8558f", 0.4), -0.16, 0.17, 0);
 
   const monitor = buildMonitor(desk);
   const keyboard = buildKeyboard(desk);
@@ -271,7 +271,7 @@ export function mountDesk(host, first, motion) {
   scene.environment = env.texture;
   scene.environmentIntensity = 0.42;
 
-  const key = new DirectionalLight("#ffe2c2", 2.3);
+  const key = new DirectionalLight("#fff4ea", 2.3);
   key.position.set(-3, 6, 5);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
@@ -279,13 +279,13 @@ export function mountDesk(host, first, motion) {
   key.shadow.radius = 5;
   key.shadow.bias = -0.0006;
   key.shadow.normalBias = 0.02;
-  const rim = new PointLight("#a35cff", 26, 12);
+  const rim = new PointLight("#a35cff", 14, 12);
   rim.position.set(4, 2.4, -2.6);
-  const spill = new PointLight("#ff9a6b", 3.2, 4); // light from the screen onto the desk
+  const spill = new PointLight("#b7a4ff", 3.2, 4); // light from the screen onto the desk
   spill.position.set(0, 1.1, 0.8);
   desk.add(spill);
   rig.add(key, key.target);
-  scene.add(rig, rim, new HemisphereLight("#d9c8ff", "#3a1d24", 0.7));
+  scene.add(rig, rim, new HemisphereLight("#d9c8ff", "#8f88c8", 0.7));
 
   // The scene follows the cursor anywhere on the page, not just over the canvas.
   const onPointer = (e) => {

@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { useReveal } from "../useReveal";
 import { spot } from "../spot";
 import { ArrowRight, GitHub } from "../icons";
+import Workbench from "./Workbench";
 import { FacultyVisual, TypesetterVisual, RecommenderVisual, ImageVisual } from "./ProjectVisuals";
 
-const ACCENTS = ["#f5a524", "#2dd4bf", "#b06cff"];
+const ACCENTS = ["#5b5fd6", "#0c8a78", "#c93a78", "#b9571a"];
 
 function Visual({ p }) {
   if (p.visual === "faculty") return <FacultyVisual />;
@@ -114,6 +115,8 @@ export default function Projects() {
           Each one started with a real, slightly annoying problem, and ended as a working product with an API, a UI and receipts.
         </p>
       </div>
+
+      <Workbench />
 
       {status === "loading" && <div className="glass skeleton" style={{ minHeight: 420 }} />}
       {status === "error" && (
