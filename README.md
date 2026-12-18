@@ -1,4 +1,4 @@
-# Khushi Yadav — AI Engineer Portfolio ...
+# Khushi Yadav — AI Engineer Portfolio 
 
 A personal portfolio built with **React + Vite** and **Vercel serverless functions**. Projects are served by an API from a single JSON file, so new work can be added without touching any component code.
 
